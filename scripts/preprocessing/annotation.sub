@@ -1,0 +1,29 @@
+universe = container
+container_image = file:///projects/bacteriology_tran_data/binning_wf_containers/pprodigal.sif
+
+
+executable = annotation.sh
+arguments = $(request_cpus) $(sample)
+
+environment = "STAGING=$ENV(STAGING)"
+
+transfer_input_files = file://$ENV(STAGING)/preprocessing/assembly/$(sample)_scaffolds.fasta
+
+transfer_output_files = $(sample).faa, $(sample)_genes.fasta
+
+transfer_output_remaps = "$(sample).faa=file://$ENV(STAGING)/preprocessing/annotation/$(sample)_scaffolds_proteins.faa;\
+$(sample)_genes.fasta=file://$ENV(STAGING)/preprocessing/annotation/$(sample)_genes.fasta"
+
+log = logs/annotation_$(cluster)_$(process).log
+error = logs/annotation_$(cluster)_$(process).err
+output = logs/annotation_$(cluster)_$(process).out
+
+Requirements = (HasCHTCStaging == true) && (OpSysMajorVer > 7) && (HasChtcProjects == true)
+
+request_cpus = 16
+request_memory = 32GB
+request_disk = 80GB
+
+retry_request_memory = RequestMemory * 2
+
+queue sample from sample_list.txt
