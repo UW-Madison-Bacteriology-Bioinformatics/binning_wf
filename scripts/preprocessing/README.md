@@ -36,5 +36,5 @@ Run `bash set_up.sh` to create all the folders in your staging folder
 From there, run the FASTQ, KRAKEN2 and MultiQC script using the dag (`condor_submit_dag preprocessing.dag`)
 
 If you'd like to run the rest using a DAGman workflow, you can type `condor_submit_dag clean_assemble_annotate.dag`.
-This will: remove host contaminents, assembly reads into scaffolds/contigs, annotate them using prokka.
+This will: remove host contaminents, assembly reads into scaffolds/contigs, annotate them using pprodigal.
 This will write all the output files in the correct folders so that you can use them as imput directly for the main DAG in the folder above (../scripts)
