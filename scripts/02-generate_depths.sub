@@ -1,13 +1,7 @@
-# apptainer.sub
-
-# Provide HTCondor with the name of your .sif file and universe information
-#container_image = file:///projects/bacteriology_tran_data//binning_wf_containers/metabat2.sif
 container_image = oras://registry.doit.wisc.edu/ptran5/containers/metabat2:2.17
 
 executable = ./scripts/02-generate_depths.sh
 arguments = $(location) $(sample)
-
-# Include other files that need to be transferred here.
 
 transfer_output_files = $(sample)_depth_all.txt
 transfer_output_remaps = "$(sample)_depth_all.txt=file://$(location)/binning_wf/$(sample)/depths/$(sample)_depth_all.txt"
@@ -18,12 +12,10 @@ output = logs/depths_$(sample)_$(cluster)_$(process).out
 
 requirements = (HasCHTCStaging == true) && (OpSysMajorVer > 7) && (HasChtcProjects == true)
 
-# Make sure you request enough disk for the container image in addition to your other input files
 request_cpus = 20
 request_memory = 64GB
 request_disk = 50GB      
 
 retry_request_memory = RequestMemory*2
 
-#queue sample from samples_colette.txt
 queue
