@@ -49,7 +49,8 @@ DAS_Tool -i scaf2bin_metabat2.tsv,scaf2bin_maxbin2.tsv \
         -l metabat2,maxbin2 \
         -t ${CPU} \
         --write_bins \
-        --write_bin_evals
+        --write_bin_evals \
+	--score_threshold 0
 
 echo "LOG: list files"
 ls 

@@ -2,7 +2,6 @@ container_image = docker://ecogenomic/gtdbtk:2.7.0
 
 executable = ./scripts/07-gtdbtk.sh
 
-
 arguments = $(location) $(sample) $(request_cpus) $(db)
 
 transfer_output_files = gtdb_output/classify/gtdbtk.ar53.summary.tsv, gtdb_output/classify/gtdbtk.bac120.summary.tsv, $(sample)_gtdbtk_output.tar.gz

@@ -13,7 +13,7 @@ output = logs/maxbin2_$(sample)_$(cluster)_$(process).out
 
 requirements = (HasCHTCStaging == true) && (OpSysMajorVer > 7) && (HasChtcProjects == true)
 
-#+LongJob = True
+retry_request_memory = RequestMemory*2
 
 request_cpus = 8
 request_memory = 64GB

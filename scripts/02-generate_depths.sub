@@ -23,5 +23,7 @@ request_cpus = 20
 request_memory = 64GB
 request_disk = 50GB      
 
+retry_request_memory = RequestMemory*2
+
 #queue sample from samples_colette.txt
 queue
