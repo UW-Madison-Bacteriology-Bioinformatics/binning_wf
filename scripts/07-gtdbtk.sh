@@ -6,6 +6,11 @@ SAMPLE="$2"
 CPUS="$3"
 DB="$4"
 
+echo "Folder is: $FOLDER"
+echo "Sample is: $SAMPLE"
+echo "Cpus is: $CPUS"
+echo "Database path is: $DB"
+
 echo "LOG: copy genomes"
 mkdir genomes
 cp ${FOLDER}/binning_wf/${SAMPLE}/bins/refined/${SAMPLE}_refine_bins_DASTool_bins/*.fa genomes/.
@@ -22,7 +27,6 @@ gtdbtk classify_wf --genome_dir genomes/ \
 	--cpus ${CPUS} \
 	--pplacer_cpus ${CPUS} \
 	--tmpdir ./tmp/ \
-	--skip_ani_screen \
 	-x fa
 
 echo "LOG: Zip output files."
