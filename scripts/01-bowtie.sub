@@ -27,7 +27,7 @@ requirements = (HasCHTCStaging == true) && (OpSysMajorVer > 7)
 # Make sure you request enough disk for the container image in addition to your other input files
 request_cpus = 16
 request_memory = 32GB
-request_disk =20GB      
+request_disk =100GB      
 
 retry_request_memory = RequestMemory*2
 #request_cpus = 4
