@@ -20,14 +20,11 @@ In this folder, I have a HTCondor scripts to run FASTQC and Kraken2 on your read
 You then only need to transfer out the MultiQC report HTML file for browsing.
 
 *Test dataset:*
-If you'd like to try this pipeline but don't have your own data, I suggest the CAMI dataset
-https://www.nature.com/articles/nmeth.4458#accession-codes
-From the paper:
+If you'd like to try this pipeline but don't have your own data, I suggest the CAMI dataset from the paper:
 Sczyrba, A., Hofmann, P., Belmann, P. et al. Critical Assessment of Metagenome Interpretation—a benchmark of metagenomics software. Nat Methods 14, 1063–1071 (2017). https://doi.org/10.1038/nmeth.4458
 
-Following the link to the ENA website (https://www.ebi.ac.uk/ena/browser/view/PRJEB20380), select the forward and reverse FASTQ reads for the 3 rat gut microbiome samples and click on "Get Download Script".
-Run the bash script to download them to your staging folder at $STAGING/reads/.
-An example of the bash script is available in binning_wf/test/download_test_data.sh
+In this github repository under the [test folder](../../tests/), there is a `download.sub` and `download.sh` file that will download 20 paired-fastq reads file. Download these to your staging folder.
+The file `reformat.sub` and `reformat.sub` will convert the interleaved paired-end reads into two separate fastq files, one for forward and one for reverse.
 
 # DAGman
 
