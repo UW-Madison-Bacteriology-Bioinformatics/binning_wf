@@ -1,5 +1,4 @@
-universe = container
-container_image = file:///projects/bacteriology_tran_data/apptainer/preprocessing.sif 
+container_image = oras://registry.doit.wisc.edu/ptran5/containers/preprocessing:1.0.0
 
 executable = kraken2.sh
 arguments = $(request_cpus) $(sample) $(database)

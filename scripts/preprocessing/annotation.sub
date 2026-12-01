@@ -1,6 +1,4 @@
-universe = container
-container_image = file:///projects/bacteriology_tran_data/binning_wf_containers/pprodigal.sif
-
+container_image = oras://registry.doit.wisc.edu/ptran5/containers/pprodigal:1.0.0
 
 executable = annotation.sh
 arguments = $(request_cpus) $(sample)
