@@ -1,4 +1,4 @@
-container_image = file:///projects/bacteriology_tran_data/binning_wf_containers/gtdbtk_2.8.0.sif
+container_image = oras://registry.doit.wisc.edu/ptran5/containers/gtdbtk:2.8.0
 
 executable = ./scripts/07-gtdbtk.sh
 

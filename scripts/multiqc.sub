@@ -1,4 +1,4 @@
-container_image = file:///projects/bacteriology_tran_data/binning_wf_containers/fastqc_multiqc.sif
+container_image = oras://registry.doit.wisc.edu/ptran5/containers/fastqc_multiqc:1.0.0
 
 executable = ./scripts/multiqc.sh
 
