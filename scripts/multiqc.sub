@@ -4,6 +4,8 @@ executable = ./scripts/multiqc.sh
 
 environment = "STAGING=$ENV(STAGING)"
 
+transfer_input_files = sample_list.txt
+
 log = logs/multiqc_$(cluster)_$(process).log
 error = logs/multiqc_$(cluster)_$(process).err
 output = logs/multiqc_$(cluster)_$(process).out
