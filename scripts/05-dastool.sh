@@ -36,7 +36,7 @@ if [ -z "$( ls ${FOLDER}/binning_wf/${SAMPLE}/bins/refined/${SAMPLE}_refine_bins
    echo "LOG: Empty, proceeding with bin refinement..."
 else
    echo "LOG: CAUTION! The folder is not empty. Deleting contents before proceeding with bin refinement."
-   rm ${FOLDER}/binning_wf/${SAMPLE}/bins/refined/*.fa 
+   rm ${FOLDER}/binning_wf/${SAMPLE}/bins/refined/${SAMPLE}_refine_bins_DASTool_bins/*.fa 
    echo "LOG: Done emptying the refined bins folder. Proceeding..."
 fi
 
@@ -49,8 +49,7 @@ DAS_Tool -i scaf2bin_metabat2.tsv,scaf2bin_maxbin2.tsv \
         -l metabat2,maxbin2 \
         -t ${CPU} \
         --write_bins \
-        --write_bin_evals \
-	--score_threshold 0
+        --write_bin_evals
 
 echo "LOG: list files"
 ls 
