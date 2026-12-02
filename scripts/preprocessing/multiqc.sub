@@ -4,8 +4,7 @@ executable = multiqc.sh
 
 environment = "STAGING=$ENV(STAGING)"
 
-transfer_output_files = "multiqc_report.html"
-transfer_output_remaps = "multiqc_report.html=osdf:///chtc$ENV(STAGING)/reads/multiqc/multiqc_report_$(cluster)_$(process).html"
+transfer_input_files = sample_list.txt
 
 log = logs/multiqc_$(cluster)_$(process).log
 error = logs/multiqc_$(cluster)_$(process).err
