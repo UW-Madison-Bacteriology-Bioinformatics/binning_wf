@@ -24,12 +24,4 @@ request_disk = 50GB
 
 retry_request_memory = RequestMemory * 2
 
-#queue sample from sample_list.txt
-queue sample from (
-sample_6
-sample_13
-sample_14
-sample_15
-sample_16
-sample_19
-)
+queue sample from sample_list.txt
