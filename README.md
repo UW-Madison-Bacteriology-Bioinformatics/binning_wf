@@ -1,9 +1,12 @@
 **Program**: Binning_wf
 
 **Branch Options** :
-Main branch: Primary version 
-after-amr-metagenomics: Version to use if using after [amr-metagenomics](https://github.com/UW-Madison-Bacteriology-Bioinformatics/amr-metagenomics/tree/dagman#) htcondor workflow 
-testing: Currently updating this version (2026) to reflect new staging paths, updated container images, and other new feaetures. This will be merged with the `main` branch shortly.
+
+- `main` branch: Primary version 
+
+- `after-amr-metagenomics`: Version to use if using after [amr-metagenomics](https://github.com/UW-Madison-Bacteriology-Bioinformatics/amr-metagenomics/tree/dagman#) htcondor workflow 
+
+- `testing`: Currently updating this version (2026) to reflect new staging paths, updated container images, and other new feaetures. This will be merged with the `main` branch shortly.
 
 **Scientific Purpose**: Binning_wf is metagenomic binning software and wrapper script that assembles, refines, quality-checks and assigns taxonomy to metagenome-assembled-genomes (MAGs), or bins. This workflow is suited to assemble high-quality microbial (archaeal, bacterial) genomes from high-throughput sequencing data (metagenomics).
 The software requirements are, for each sample, assembled contigs, reads, and annotated scaffolds, and bins them.
