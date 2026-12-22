@@ -86,7 +86,7 @@ nano sample_list.txt
 
 Usage: `while IFS= read -r line; do scripts/set_up.sh "$line"; done < sample_list.txt`
    
-Usage: `bash create_custom_dag.sh <samples_list> <$STAGING>`
+Usage: `bash create_custom_dag.sh <samples_list> <$STAGING> <minimum length for binning> <scaffolds or contigs?>`
 
 Usage: `bash create_main_dag.sh <list of samples> <output_file>`
 
@@ -95,12 +95,20 @@ For your information, the paths to CheckM and GTDB are:
 /projects/bacteriology_tran_data/gtdbtk_v232
 These are available to anyone on CHTC so you don't need to specify them in the script anymore.
 
+>[!NOTE}
+> You must choose a value of >= 1500 for the mininum length. Picking a lower value will throw an error during the metabat2 step.
+
 ```
 while IFS= read -r line; do scripts/set_up.sh "$line"; done < sample_list.txt
 
-bash create_custom_dag.sh sample_list.txt $STAGING
+bash create_custom_dag.sh sample_list.txt $STAGING 1500 scaffolds
 
-bash create_main_dag.sh sample_list.txt ultimate_dag.dag
+bash create_main_dag.sh sample_list.txt ultimate_dag_scaffolds_1500.dag
+
+# another example:
+#bash create_custom_dag.sh sample_list.txt $STAGING 2000 contigs
+#bash create_main_dag.sh sample_list.txt ultimate_dag_contigs_2000.dag
+
 ```
 
 5. Create a logs folder for you CHTC log, err and out files.
@@ -110,7 +118,7 @@ mkdir logs
 
 6. Submit your job to chtc like usual!
 ```
-condor_submit_dag ultimate_dag.dag
+condor_submit_dag ultimate_dag_scaffolds_1500.dag
 condor_q -dag -nobatch
 ```
 
