@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 CPUS="$1"
 SAMPLE="$2"
 
@@ -16,5 +18,6 @@ tar -cvzf ${SAMPLE}_spades_output.tar.gz ${SAMPLE}_spades_output
 echo "Print contents: $(ls)"
 
 cp ${SAMPLE}_spades_output/scaffolds.fasta .
+cp ${SAMPLE}_spades_output/contigs.fasta .
 
 echo "Done."
