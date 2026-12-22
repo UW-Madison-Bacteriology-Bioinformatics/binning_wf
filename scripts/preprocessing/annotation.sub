@@ -1,16 +1,20 @@
 container_image = oras://registry.doit.wisc.edu/ptran5/containers/pprodigal:1.0.0
 
 executable = annotation.sh
-arguments = $(request_cpus) $(sample)
+arguments = $(request_cpus) $(sample) $(assembly_type)
+
+# assembly_type can be scaffolds or contigs
+# https://htcondor.readthedocs.io/en/main/faq/users/convert-multi-q-statements.html
+assembly_type = $CHOICE(STEP, contigs, scaffolds)
 
 environment = "STAGING=$ENV(STAGING)"
 
-transfer_input_files = file://$ENV(STAGING)/preprocessing/assembly/$(sample)_scaffolds.fasta
+transfer_input_files = file://$ENV(STAGING)/preprocessing/assembly/$(sample)_$(assembly_type).fasta
 
 transfer_output_files = $(sample).faa, $(sample)_genes.fasta
 
-transfer_output_remaps = "$(sample).faa=file://$ENV(STAGING)/preprocessing/annotation/$(sample)_scaffolds_proteins.faa;\
-$(sample)_genes.fasta=file://$ENV(STAGING)/preprocessing/annotation/$(sample)_genes.fasta"
+transfer_output_remaps = "$(sample).faa=file://$ENV(STAGING)/preprocessing/annotation/$(sample)_$(assembly_type)_proteins.faa;\
+$(sample)_genes.fasta=file://$ENV(STAGING)/preprocessing/annotation/$(sample)_$(assembly_type)_genes.fasta"
 
 log = logs/annotation_$(cluster)_$(process).log
 error = logs/annotation_$(cluster)_$(process).err
@@ -24,4 +28,6 @@ request_disk = 80GB
 
 retry_request_memory = RequestMemory * 2
 
-queue sample from sample_list.txt
+# We write queue 2 because STEP 0 = contigs, STEP 1 = scaffolds
+# This would submit N jobs = 2 * number of samples
+queue 2 sample from sample_list.txt
