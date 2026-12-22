@@ -95,7 +95,7 @@ For your information, the paths to CheckM and GTDB are:
 /projects/bacteriology_tran_data/gtdbtk_v232
 These are available to anyone on CHTC so you don't need to specify them in the script anymore.
 
->[!NOTE}
+>[!NOTE]
 > You must choose a value of >= 1500 for the mininum length. Picking a lower value will throw an error during the metabat2 step.
 
 ```
