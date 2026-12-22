@@ -1,6 +1,6 @@
 ### Binning Workflow Begins ###
 JOB Mapping ./scripts/01-bowtie.sub
-VARS Mapping sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER"
+VARS Mapping sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER" assembly_type="TYPE_PLACEHOLDER"
 ENV SET STAGING=$ENV(STAGING)
 
 JOB GetDepth ./scripts/02-generate_depths.sub
@@ -12,15 +12,15 @@ VARS GetDepth2 sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/"
 ENV SET STAGING=$ENV(STAGING)
 
 JOB Metabat ./scripts/03-metabat.sub
-VARS Metabat sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/"
+VARS Metabat sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/" min="MINIMUM_LENGTH" assembly_type="TYPE_PLACEHOLDER"
 ENV SET STAGING=$ENV(STAGING)
 
 JOB Maxbin ./scripts/04-maxbin2.sub
-VARS Maxbin sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/"
+VARS Maxbin sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/" min="MINIMUM_LENGTH" assembly_type="TYPE_PLACEHOLDER"
 ENV SET STAGING=$ENV(STAGING)
 
 JOB Refine ./scripts/05-dastool.sub
-VARS Refine sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/"
+VARS Refine sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/" assembly_type="TYPE_PLACEHOLDER"
 ENV SET STAGING=$ENV(STAGING)
 
 JOB QA ./scripts/06-checkm.sub
