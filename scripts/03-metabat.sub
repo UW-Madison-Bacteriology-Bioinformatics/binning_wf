@@ -1,9 +1,10 @@
 container_image = oras://registry.doit.wisc.edu/ptran5/containers/metabat2:2.17
 
 executable = ./scripts/03-metabat.sh
-arguments = $(location) $(sample)
+arguments = $(location) $(sample) $(min) $(assembly_type)
 
-transfer_input_files = file://$(location)/preprocessing/assembly/$(sample)_scaffolds.fasta,file://$(location)/binning_wf/$(sample)/depths/$(sample)_depth_all.txt
+transfer_input_files = file://$(location)/preprocessing/assembly/$(sample)_$(assembly_type).fasta,\
+file://$(location)/binning_wf/$(sample)/depths/$(sample)_depth_all.txt
 transfer_output_files = $(sample)_metabat2_bins.tar.gz
 transfer_output_remaps = "$(sample)_metabat2_bins.tar.gz=file://$(location)/binning_wf/$(sample)/bins/metabat2/$(sample)_metabat2_bins.tar.gz"
 
