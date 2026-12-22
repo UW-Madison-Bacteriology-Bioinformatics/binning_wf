@@ -1,9 +1,9 @@
 container_image = oras://registry.doit.wisc.edu/ptran5/containers/maxbin2:2.2.7
 
 executable = ./scripts/04-maxbin2.sh
-arguments = $(location) $(sample) $(request_cpus)
+arguments = $(location) $(sample) $(request_cpus) $(min) $(assembly_type)
 
-transfer_input_files = file://$(location)/preprocessing/assembly/$(sample)_scaffolds.fasta
+transfer_input_files = file://$(location)/preprocessing/assembly/$(sample)_$(assembly_type).fasta
 transfer_output_files = $(sample)_maxbin2_bins.tar.gz
 transfer_output_remaps = "$(sample)_maxbin2_bins.tar.gz=file://$(location)/binning_wf/$(sample)/bins/maxbin2/$(sample)_maxbin2_bins.tar.gz"
 

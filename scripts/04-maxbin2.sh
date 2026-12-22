@@ -4,6 +4,8 @@ set -e
 FOLDER="$1"
 SAMPLE="$2"
 CPU="$3"
+MIN="$4"
+ASSEMBLY_TYPE="$5"
 
 OMP_THREAD_LIMIT=${CPU}
 
@@ -12,7 +14,7 @@ run_MaxBin.pl -h
 
 echo "LOG: copy files over"
 cp ${FOLDER}/binning_wf/${SAMPLE}/depths/${SAMPLE}_vs_*.txt .
-#cp ${FOLDER}/preprocessing/assembly/${SAMPLE}_scaffolds.fasta .
+#cp ${FOLDER}/preprocessing/assembly/${SAMPLE}_${ASSEMBLY_TYPE}.fasta .
 
 echo "LOG: how many txt files? "$(ls -lht *.txt | wc)
 
@@ -33,18 +35,18 @@ head -n 5 $(ls | head -n 1)
 
 echo "LOG: count how many contigs in depth file: "$(wc -l $(ls | head -n 1))
 
-echo "LOG: count how many scaffolds in the assembly: "$(grep '>' ${SAMPLE}_scaffolds.fasta | wc -l)
+echo "LOG: count how many scaffolds in the assembly: "$(grep '>' ${SAMPLE}_${ASSEMBLY_TYPE}.fasta | wc -l)
 
 echo "LOG: create abund list"
 ls *2.txt > abund_list
 head abund_list
 
 echo "LOG: start maxbin with minimum contig size 2500 to match metabat2"
-run_MaxBin.pl -contig ${SAMPLE}_scaffolds.fasta \
+run_MaxBin.pl -contig ${SAMPLE}_${ASSEMBLY_TYPE}.fasta \
 	-abund_list abund_list \
 	-out ${SAMPLE}_maxbin2 \
 	-thread ${CPU} \
-	-min_contig_length 2500
+	-min_contig_length ${MIN}
 
 echo "LOG: done binning"
 
