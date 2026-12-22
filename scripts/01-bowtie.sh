@@ -5,6 +5,7 @@ FOLDER="$1"
 SAMPLE="$2"
 SAMPLE_READS="$3"
 CPUS="$4"
+ASSEMBLY_TYPE="$5"
 
 echo "LOG: folder: $FOLDER"
 echo "LOG: scaffolds: $SAMPLE"
@@ -14,7 +15,7 @@ echo "LOG: cpus: $CPUS"
 # copy data to working directory:
 echo "LOG: copy data to working directory"
 mkdir data
-mv ${SAMPLE}_scaffolds.fasta data/.
+mv ${SAMPLE}_${ASSEMBLY_TYPE}.fasta data/.
 mv ${SAMPLE_READS}_R.non.host.R1.fastq.gz data/.
 mv ${SAMPLE_READS}_R.non.host.R2.fastq.gz data/.
 
@@ -32,7 +33,7 @@ bowtie2 -h
 echo "LOG: Building a large index on fasta file"
 mkdir data/index
 # Note that the index does not have the file extension ".fasta"
-bowtie2-build --large-index ./data/${SAMPLE}_scaffolds.fasta ./data/index/${SAMPLE}_scaffolds
+bowtie2-build --large-index ./data/${SAMPLE}_${ASSEMBLY_TYPE}.fasta ./data/index/${SAMPLE}_scaffolds
 
 
 echo "LOG: inspect index"
