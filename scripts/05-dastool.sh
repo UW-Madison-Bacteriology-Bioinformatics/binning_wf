@@ -5,6 +5,7 @@ set -e
 FOLDER="$1"
 SAMPLE="$2"
 CPU="$3"
+ASSEMBLY_TYPE="$4"
 
 # Use it on the real data
 echo "LOG: List folder contents, unzipping relevant files:"
@@ -44,7 +45,7 @@ echo "LOG: start refining"
 DAS_Tool -h
 
 DAS_Tool -i scaf2bin_metabat2.tsv,scaf2bin_maxbin2.tsv \
-        -c ${SAMPLE}_scaffolds.fasta \
+        -c ${SAMPLE}_${ASSEMBLY_TYPE}.fasta \
         -o ${SAMPLE}_refine_bins \
         -l metabat2,maxbin2 \
         -t ${CPU} \
