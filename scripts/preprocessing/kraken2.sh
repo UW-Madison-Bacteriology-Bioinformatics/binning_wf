@@ -24,6 +24,6 @@ kraken2 --db ${DB_PATH} \
 	${SAMPLE}_2.fastq.gz
 
 # You can add the --confidence 0.1
-
-
 echo "end"
+
+echo "list all files: $(ls)"
