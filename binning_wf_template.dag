@@ -28,7 +28,6 @@ VARS Taxonomy sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/" db="/proje
 ENV SET STAGING=$ENV(STAGING)
 
 # Set up the directories before running the first step, mapping.
-# Arguments are the base folder, and then the sample name
 SCRIPT PRE Mapping ./scripts/set_up.sh NETID_PLACEHOLDER/ PLACEHOLDER_WORD
 ENV SET STAGING=$ENV(STAGING)
 
@@ -40,6 +39,3 @@ PARENT Metabat CHILD Refine
 PARENT Maxbin CHILD Refine
 PARENT Refine CHILD QA
 PARENT QA CHILD Taxonomy
-
-SCRIPT POST Taxonomy ./scripts/clean_up.sh NETID_PLACEHOLDER/ PLACEHOLDER_WORD
-ENV SET STAGING=$ENV(STAGING)
