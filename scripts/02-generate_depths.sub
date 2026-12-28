@@ -1,4 +1,4 @@
-container_image = oras://registry.doit.wisc.edu/ptran5/containers/metabat2:2.17
+container_image = docker://python:3.12-slim
 
 executable = ./scripts/02-generate_depths.sh
 arguments = $(location) $(sample)
@@ -12,9 +12,9 @@ output = logs/depths_$(sample)_$(cluster)_$(process).out
 
 requirements = (HasCHTCStaging == true) && (OpSysMajorVer > 7) && (HasChtcProjects == true)
 
-request_cpus = 20
-request_memory = 64GB
-request_disk = 50GB      
+request_cpus = 4
+request_memory = 32GB
+request_disk = 100GB      
 
 retry_request_memory = RequestMemory*2
 
