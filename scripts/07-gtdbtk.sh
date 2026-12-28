@@ -31,3 +31,7 @@ gtdbtk classify_wf --genome_dir genomes/ \
 
 echo "LOG: Zip output files."
 tar czf ${SAMPLE}_gtdbtk_output.tar.gz gtdb_output
+
+echo "LOG: Copy existing summary files to a separate directory, and we'll export that directory to staging"
+mkdir -p ${SAMPLE}_summaries
+cp gtdb_output/classify/gtdbtk.*.summary.tsv ${SAMPLE}_summaries/ 2>/dev/null || true
