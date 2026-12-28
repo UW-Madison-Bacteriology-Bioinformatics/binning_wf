@@ -1,17 +1,19 @@
-# About this pipeline
-**Program**: Binning_wf
+# Binning_wf
 
-**Scientific Purpose**: `Binning_wf` is metagenomic binning software and wrapper script that contains 1) preprocessing steps and 2) the core workflow, which assembles, refines, quality-checks and assigns taxonomy to metagenome-assembled-genomes (MAGs), or bins. This workflow is suited to assemble high-quality microbial (archaeal, bacterial) genomes from high-throughput sequencing data (metagenomics).
+**Scientific Purpose**: `Binning_wf` is metagenomic binning software and wrapper script that contains 
+
+1) preprocessing steps to get the main input files (assembled scaffolds or contigs, cleaned reads) should you not have those already.
+2) the core workflow, which assembles, refines, quality-checks and assigns taxonomy to metagenome-assembled-genomes (MAGs), or bins. This workflow is suited to assemble high-quality microbial (archaeal, bacterial) genomes from high-throughput sequencing data (metagenomics).
 
 The software requirements are, for each sample, assembled scaffolds, reads, and annotated scaffolds, and bins them.
 
 You can also start with raw paired-end FASTQ reads and run the preprocessing steps to obtains the trimmed reads, assembled scaffolds, and annotated scaffolds.
 
-**Computing Technologies**: This is a DAGman workflow that is built to run on the [Center for High-Throughput Computing](https://chtc.cs.wisc.edu/). Therefore, it uses HTCondor to automatically identify remote machines into which each "job" can be run simultaneously. This enables us to scale analyses across hundreds of samples.
+**Computing Technologies**: This is a DAGman workflow that is built to run on the [Center for High-Throughput Computing](https://chtc.cs.wisc.edu/). Therefore, it uses HTCondor to automatically identify remote machines into which each "job" can be run simultaneously. This enables us to scale analyses across hundreds of samples. HTcondor keep tracks of all logs for troubleshooting error message, standard outputs, and job submissions logs.
 
-Biologically, it was important that this pipeline performs all-vs-all mapping for each samples, which has been benchmarked to show that methods results in a higher number of mags, and of higher quality when compared to mapping to 1 sample only. We designed this DAGman workflow such that it would manage job submission and remove uncessary files from `/staging` accordingly. This workflow utilizes Apptainer container images for reproducibility.
+Biologically, it was important that this pipeline performs all-vs-all mapping for each samples, which has been benchmarked to show that methods results in a higher number of mags, and of higher quality when compared to mapping to 1 sample only. We designed this DAGman workflow such that it would manage job submission and remove unecessary files from `/staging` accordingly to save disk space. This workflow utilizes Docker/Apptainer container images for reproducibility.
 
-**Intended users**: The intended users are researchers who have metagenomics sequencing data (bulk environmental dna) and would like to reconstruct high-quality genomes from those datasets. This worfklow will be especially useful if you have many samples to process. You can save time by processing all your samples as the same time.
+**Intended users**: The intended users are researchers who have metagenomics paired-end sequencing data (bulk environmental dna) and would like to reconstruct medium and high-quality genomes from those datasets. This worfklow will be especially useful if you have many samples to process. You can save time by processing all your samples as the same time and automating job submissions, and all the inputs/outputs. 
 
 # Workflow design
 ![Blank diagram](./binning_wf.png)
@@ -26,6 +28,7 @@ Biologically, it was important that this pipeline performs all-vs-all mapping fo
 	- DAS Tool 1.1.7 
 	- CheckM2 v.1.1.0
 	- GTDB-tk v2.8.0 with GTDB database release 232 
+
 > [!NOTE]  
 > As of May 2025, it is no longer necessary to build the software container yourselves. The line `container_image` of each submit file either pulls an image available on DockerHub **or** one from the UW-Madison GitLab Container registry. 
 > The databases in /projects are now also available to the campus community: https://bioinformatics.bact.wisc.edu/databases/
@@ -43,7 +46,10 @@ Biologically, it was important that this pipeline performs all-vs-all mapping fo
 You will first need access to a `/staging/n/netid` folder. For more information about /staging folders, please visit: https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata . The `/staging` folder will be used for the large genomic input files, and the large genomic output files. 
 
 In your staging quota request form, please consider your input files (how many samples will you have, have the size of all your reads and assembled data, as well as your output files)
-
+> [!NOTE]
+> Example: If you have 20 samples, and each paired-end reads is 30GB, the calculation would be 30GB x 2 = 60GB per sample. 60GB x 20 samples = 120GB for all the raw reads. Multiple by 2 for the estimated of cleaned up reads = 120 GB x 2 = 240GB. Then estimate the output for the whole workflow by multiplying by 240 * 2 = 680GB. This should be a good starting number for filling out the Staging Quota Request Form.
+> Total raw reads in GB x 2 x 2 = # to put in the form.
+> Don't forget to export the files out of CHTC's staging space once you are done with your project, since it's not a back-up location.
 
 ## Optional : Preprocessing
 
@@ -54,7 +60,6 @@ Once you have preprocessed your data, please organize them in the following mann
 /staging/n/netID
 /staging/n/netID/preprocessing/assembly/${sample}_scaffolds.fasta
 /staging/n/netID/preprocessing/assembly/reads/${sample}_R.non.host.R{1,2}.fastq.gz # [both directions]
-/staging/n/netID/preprocessing/annotation/${sample}_scaffolds_proteins.faa
 ```
 From the access point, the variable `$STAGING` is already set to be `/staging/n/netid` and corresponds to your specific netid staging folder.
 
@@ -91,9 +96,9 @@ Usage: `bash create_custom_dag.sh <samples_list> <$STAGING> <minimum length for 
 Usage: `bash create_main_dag.sh <list of samples> <output_file>`
 
 For your information, the paths to CheckM and GTDB are:
-/projects/bacteriology_tran_data/checkm2_database/CheckM2_database/uniref100.KO.1.dmnd
-/projects/bacteriology_tran_data/gtdbtk_v232
-These are available to anyone on CHTC so you don't need to specify them in the script anymore.
+`/projects/bacteriology_tran_data/checkm2_database/CheckM2_database/uniref100.KO.1.dmnd`
+`/projects/bacteriology_tran_data/gtdbtk_v232`
+These are available to anyone on CHTC so you don't need to specify them yourself. You also do not need to download these anywhere yourself.
 
 >[!NOTE]
 > You must choose a value of >= 1500 for the mininum length. Picking a lower value will throw an error during the metabat2 step.
