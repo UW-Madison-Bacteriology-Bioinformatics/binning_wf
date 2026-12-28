@@ -1,4 +1,4 @@
-container_image = oras://registry.doit.wisc.edu/ptran5/containers/bowtie2_samtools:1.0.0
+container_image = oras://registry.doit.wisc.edu/ptran5/containers/bowtie2_samtools_metabat2:1.0
 
 executable = ./scripts/01-bowtie.sh
 
@@ -11,12 +11,14 @@ arguments = $(location) $(sample) $(sample_reads) $(request_cpus) $(assembly_typ
 transfer_input_files = file://$(location)/preprocessing/assembly/$(sample)_$(assembly_type).fasta,\
 	file://$(location)/preprocessing/assembly/reads/$(sample_reads)_R.non.host.R1.fastq.gz,\
 	file://$(location)/preprocessing/assembly/reads/$(sample_reads)_R.non.host.R2.fastq.gz
-transfer_output_files = $(sample)_vs_$(sample_reads).sorted.bam
-transfer_output_remaps = "$(sample)_vs_$(sample_reads).sorted.bam=file://$(location)/binning_wf/mapping/$(sample)_vs_$(sample_reads).sorted.bam"
+
+transfer_output_files = $(sample)_vs_$(sample_reads).depth.txt
+
+transfer_output_remaps = "$(sample)_vs_$(sample_reads).depth.txt=file://$(location)/binning_wf/$(sample)/depths/$(sample)_vs_$(sample_reads).depth.txt"
 
 log = logs/bowtie_$(sample)_vs_$(sample_reads).log
 error = logs/bowtie_$(sample)_vs_$(sample_reads).err
-output = $(location)/bowtie_$(sample)_vs_$(sample_reads).out
+#output = logs/bowtie_$(sample)_vs_$(sample_reads).out
 
 requirements = (HasCHTCStaging == true) && (OpSysMajorVer > 7)
 
