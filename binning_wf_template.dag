@@ -7,10 +7,6 @@ JOB GetDepth ./scripts/02-generate_depths.sub
 VARS GetDepth sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/"
 ENV SET STAGING=$ENV(STAGING)
 
-JOB GetDepth2 ./scripts/02-generate_depths_maxbin2.sub
-VARS GetDepth2 sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/"
-ENV SET STAGING=$ENV(STAGING)
-
 JOB Metabat ./scripts/03-metabat.sub
 VARS Metabat sample="PLACEHOLDER_WORD" location="NETID_PLACEHOLDER/" min="MINIMUM_LENGTH" assembly_type="TYPE_PLACEHOLDER"
 ENV SET STAGING=$ENV(STAGING)
@@ -38,9 +34,8 @@ ENV SET STAGING=$ENV(STAGING)
 
 ### DAG ###
 PARENT Mapping CHILD GetDepth
-PARENT Mapping CHILD GetDepth2
 PARENT GetDepth CHILD Metabat
-PARENT GetDepth2 CHILD Maxbin
+PARENT Mapping CHILD Maxbin
 PARENT Metabat CHILD Refine
 PARENT Maxbin CHILD Refine
 PARENT Refine CHILD QA
