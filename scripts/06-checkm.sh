@@ -28,12 +28,14 @@ checkm2 predict \
 
 echo "LOG: how many bins > 90% complete and <5% contam?"
 HQ=`awk '{ if ($2 > 90 && $3 <5) print $1 }' checkm_out/quality_report.tsv | wc -l`
-echo $HQ
+echo "HQ bins: $HQ"
 
 echo "LOG: how many bins > 50% complete and <10% contam?"
 count=`awk '{ if ($2 >= 50 && $3 <10) print $1 }' checkm_out/quality_report.tsv | wc -l`
 #echo $count
 MQ=$((count-HQ)); echo $MQ
+
+echo "MQ bins: $MQ"
 
 echo "LOG: make a list of medium and high-quality mag names"
 awk '{ if ($2 >= 50 && $3 < 10) print $1 }' checkm_out/quality_report.tsv > checkm_out/${SAMPLE}_mhq_mags.txt
