@@ -162,18 +162,17 @@ Transfer files out of CHTC to your ResearchDrive once each "set" of bins is comp
 
 Transfer at least:
 
-- All the binning_wf output from /staging/n/netid/binning_wf/
-- and all the data from /staging/n/netid/preprocessing/
-- all the .dag files their intermediate files from your home folder
-- all the err/out/log files from your home folder
+- All the binning_wf output from `/staging/n/netid/binning_wf/`
+- and all the data from `/staging/n/netid/preprocessing/`
+- all the .dag files their intermediate files from your `/home/netid` folder
+- all the err/out/log files from your `/home/netid` folder
 
 Once those files are backed-up elsewhere, delete them from your CHTC staging folder and home folder. 
 
 Upload your next batch of data to your staging folder and repeat the process to create your subDAG and mainDAG and use condor_submit_dag. 
 
 # Citations
-If you find this software useful, please cite this GitHub Repository
-1. Tran, P. Q. (2024). Binning_WF DAGman (Version 0.1) [Computer software]. https://github.com/UW-Madison-Bacteriology-Bioinformatics/binning_wf/
+If you find this software useful, please cite this GitHub Repository.
 
 This workflow relies on the following softwares, please cite them as well in your work:
 1. Metabat:
@@ -189,8 +188,7 @@ Pierre-Alain Chaumeil, Aaron J Mussig, Philip Hugenholtz, Donovan H Parks, GTDB-
 6. MultiQC:
 Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PMID: 27312411; PMCID: PMC5039924.
 
-# More information
-Patricia Q. Tran, ptran5@wisc.edu, University of Wisconsin-Madison
-Get Help: 
-- For people at UW-Madison, please visit [the departmental bioinformatics research support service main website](bioinformatics.bact.wisc.edu). If you are part of the Department of Bacteriology please make an 1-on-1 individual appointment, others please attend one of my weekly office hours.
-- For external people, please submit an issue via the github page.
+# Feature requests, issues and questions
+
+We aim to make this tool scientifically rigourous, while being generic enough to support a number of bioinformatics projects on campus. If you wish to change any of the parameters for the individual tools, you can often do that by simply editing the `.sh` file for the step you want to modify.
+That said there are times when more is needed. If you'd like me to modify the DAGman workflow, have feature requests or notice any bugs please submit a GitHub Issue or contact us. Our information can be found on bioinformatics.bact.wisc.edu
