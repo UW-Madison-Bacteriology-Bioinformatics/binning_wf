@@ -45,26 +45,31 @@ Biologically, it was important that this pipeline performs all-vs-all mapping fo
 
 You will first need access to a `/staging/n/netid` folder. For more information about /staging folders, please visit: https://chtc.cs.wisc.edu/uw-research-computing/file-avail-largedata . The `/staging` folder will be used for the large genomic input files, and the large genomic output files. 
 
-In your staging quota request form, please consider your input files (how many samples will you have, have the size of all your reads and assembled data, as well as your output files)
-> [!NOTE]
+There is a link on that page to request a quota change. In your staging quota request form, please consider your input files (how many samples will you have, have the size of all your reads and assembled data, as well as your output files)
+
+> [!IMPORTANT]
 > How many space should you request in your staging folder?
-> Using the example from the test folder, which is 20 samples the actual disk space needed is:
-> raw reads: 95GB (approx 2.5GB/reads or 5GB per sample)
-> assemblies: 138GB (full zipped folder of assemblies)
-> clean reads: 88GB (host-removed)
-> annotations (scaffolds and contigs as input): 20GB
-> binning_wf output (all samples): 16GB
+> The `tests` folder includes an example dataset from the CAMI, which includes 20 samples of approx 5GB per sample. The actual disk space needed for this workflow is:
+> - raw reads: 95GB (approx 2.5GB/reads or 5GB per sample)
+> - assemblies: 138GB (full zipped folder of assemblies)
+> - clean reads: 88GB (host-removed)
+> - annotations (both options for annotations from assembled scaffolds or contigs): 20GB
+> - binning_wf output (all samples): 16GB
 > Total: 357GB
-> To estimated the size to request for your staging folder (at least): 4 x initial raw reads size.
+>
+> To estimate the size to request for your staging folder (at least): 4 x initial raw reads size.
 > For example, if you have 40 samples and each sample is 10GB/sample -> 400GB x 4 =  1600GB
+>
 > Don't forget to export the files out of CHTC's staging space once you are done with your project, since it's not a back-up location.
-> Also see the note below about what should be included in your sample_list.txt, this can help you determine if you need to work on all the samples at once, or work on them in batches and move files in/out of staging as needed.
+>
+> Also see the note below about what should be included in your sample_list.txt in **Step 3** of the **Instructions** section, this can help you determine if you need to work on all the samples at once, or work on them in batches and move files in/out of staging as needed.
 
 ## Optional : Preprocessing
 
 Go to the [readme](./scripts/preprocessing/README.md) page under the Preprocessing folder to learn how to preprocess your data. 
+If you use the scripts in that folder, your data will be organized this way, which is the expected folder structure needed to run the rest of the `binning_wf` workflow.
 
-Once you have preprocessed your data, please organize them in the following manner:
+The expected file organization is:
 ```
 /staging/n/netID
 /staging/n/netID/preprocessing/assembly/${sample}_scaffolds.fasta
@@ -75,8 +80,9 @@ From the access point, the variable `$STAGING` is already set to be `/staging/n/
 The `binning_wf` expects this exact folder structure to access the assembled data, cleaned up reads, and faa files.
 
 ## Instructions
+
 1. Log into CHTC
-2. Clone (download) this directory and cd into it, make the .sh script executable
+2. Clone (download) this directory and cd into it, make the .sh script executable (note that we are using the `testing` branch)
 ```
 git clone https://github.com/UW-Madison-Bacteriology-Bioinformatics/binning_wf.git --branch testing
 cd binning_wf
@@ -96,7 +102,7 @@ nano sample_list.txt
 # save and exit editor
 ```
 
-4. Use the helper scripts and templates to set up your folder structure, create a .dag for all your samples, and an "ultimate_dag" file that will connect all your subdags.
+4. Use the helper scripts and templates to set up your folder structure, create a .dag for each your samples (called subDAG), and an "ultimate_dag" file that will list all your subDAGs.
 
 Usage: `while IFS= read -r line; do scripts/set_up.sh "$line"; done < sample_list.txt`
    
@@ -152,9 +158,18 @@ condor_submit scripts/multiqc.sub
 
 8. Clean up & repeat.
 
-Transfer files out of CHTC to your ResearchDrive once each "set" of bins is complete to save space. Use [Globus](https://www.globus.org/) to do so.
+Transfer files out of CHTC to your ResearchDrive once each "set" of bins is complete to save space. Use [Globus](https://www.globus.org/) to do so. 
 
-If you have more than 1 sample_list, repeat Step 4 and 6 or the remaining sample_list: you will need to reuse the scripts `create_custom_dag.sh` and `create_main_dag.sh`, you can replace `ultimate_dag.dag` to for example `ultimate_dag_set2.dag` to distinguish it from the previous run.
+Transfer at least:
+
+- All the binning_wf output from /staging/n/netid/binning_wf/
+- and all the data from /staging/n/netid/preprocessing/
+- all the .dag files their intermediate files from your home folder
+- all the err/out/log files from your home folder
+
+Once those files are backed-up elsewhere, delete them from your CHTC staging folder and home folder. 
+
+Upload your next batch of data to your staging folder and repeat the process to create your subDAG and mainDAG and use condor_submit_dag. 
 
 # Citations
 If you find this software useful, please cite this GitHub Repository
