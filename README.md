@@ -47,9 +47,18 @@ You will first need access to a `/staging/n/netid` folder. For more information 
 
 In your staging quota request form, please consider your input files (how many samples will you have, have the size of all your reads and assembled data, as well as your output files)
 > [!NOTE]
-> Example: If you have 20 samples, and each paired-end reads is 30GB, the calculation would be 30GB x 2 = 60GB per sample. 60GB x 20 samples = 120GB for all the raw reads. Multiple by 2 for the estimated of cleaned up reads = 120 GB x 2 = 240GB. Then estimate the output for the whole workflow by multiplying by 240 * 2 = 680GB. This should be a good starting number for filling out the Staging Quota Request Form.
-> Total raw reads in GB x 2 x 2 = # to put in the form.
+> How many space should you request in your staging folder?
+> Using the example from the test folder, which is 20 samples the actual disk space needed is:
+> raw reads: 95GB (approx 2.5GB/reads or 5GB per sample)
+> assemblies: 138GB (full zipped folder of assemblies)
+> clean reads: 88GB (host-removed)
+> annotations (scaffolds and contigs as input): 20GB
+> binning_wf output (all samples): 16GB
+> Total: 357GB
+> To estimated the size to request for your staging folder (at least): 4 x initial raw reads size.
+> For example, if you have 40 samples and each sample is 10GB/sample -> 400GB x 4 =  1600GB
 > Don't forget to export the files out of CHTC's staging space once you are done with your project, since it's not a back-up location.
+> Also see the note below about what should be included in your sample_list.txt, this can help you determine if you need to work on all the samples at once, or work on them in batches and move files in/out of staging as needed.
 
 ## Optional : Preprocessing
 
